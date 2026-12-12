@@ -35,11 +35,18 @@ Fields, units, defaults and failure conditions are in `config.spec`. The essenti
 
 ## Dependencies and permissions
 
+Fresh-machine setup (conda env `d1_edu_env` and pip dependencies) is centralized in
+the deployment repo
+[robot-beingbeyond-d1_edu](https://github.com/syswonder/robot-beingbeyond-d1_edu):
+follow its README (Environment setup); this package's `scripts/build.sh` only locates that env.
+The camera primitive does not use the BeingBeyond SDK.
+
 - Python **3.10** with `opencv-python`, `numpy`, `grpcio` and `PyYAML`
-  (pip: `pip install -r requirements.txt`).
+  (pinned in the deployment repo's `requirements.txt`).
 - Camera permissions: the user must have access to the V4L2 device (usually the
   `video` group).
-- `scripts/start.sh` defaults to `$HOME/d1_edu_deploy/venv-py310/bin/python`;
+- `scripts/build.sh` / `start.sh` default to
+  `$HOME/miniconda3/envs/d1_edu_env/bin/python3`;
   override with `D1_CAMERA_PYTHON` (and `RBNX_BIN` for the `rbnx` binary).
 
 ## Build and run

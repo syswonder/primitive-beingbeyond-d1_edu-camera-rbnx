@@ -33,10 +33,15 @@ Robonix 原语：通过标准相机约定暴露**单眼**彩色 JPEG 快照。�
 
 ## 依赖与权限
 
+全新机器的环境搭建（conda 环境 `d1_edu_env` 和 pip 依赖）统一在部署仓
+[robot-beingbeyond-d1_edu](https://github.com/syswonder/robot-beingbeyond-d1_edu)
+完成（见其 README"环境搭建"）；本仓的 `scripts/build.sh` 只负责找到该环境。
+camera 原语不使用 BeingBeyond SDK。
+
 - Python **3.10**，需要 `opencv-python`、`numpy`、`grpcio` 和 `PyYAML`
-  （pip：`pip install -r requirements.txt`）。
+  （钉版见部署仓的 `requirements.txt`）。
 - 相机权限：运行用户需能访问 V4L2 设备（通常是 `video` 组）。
-- `scripts/start.sh` 默认用 `$HOME/d1_edu_deploy/venv-py310/bin/python`；
+- `scripts/build.sh` / `start.sh` 默认用 `$HOME/miniconda3/envs/d1_edu_env/bin/python3`；
   可用 `D1_CAMERA_PYTHON`（及 `RBNX_BIN`）覆盖。
 
 ## 构建与运行
